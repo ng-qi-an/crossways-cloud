@@ -4,6 +4,7 @@ import { db } from "./db.js";
 import { electron } from "@better-auth/electron";
 import { webOrigins } from "./origins.js";
 import * as schema from "./schema/auth-schema.js";
+import { bearer } from "better-auth/plugins";
 
 export const auth = betterAuth({
     emailAndPassword: { 
@@ -14,5 +15,5 @@ export const auth = betterAuth({
         provider: "pg",
         schema,
     }),
-    plugins: [electron()],
+    plugins: [electron(), bearer()],
 });

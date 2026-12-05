@@ -1,4 +1,4 @@
-import { pgTable, text } from "drizzle-orm/pg-core"
+import { pgTable, text, timestamp } from "drizzle-orm/pg-core"
 import { user } from "./auth-schema.js"
 export const devices = pgTable("devices", {
     id: text("id").primaryKey(),
@@ -7,6 +7,7 @@ export const devices = pgTable("devices", {
     type: text("type").notNull(),
     rootId: text("root_id").notNull(),
     icon: text("icon").notNull(),
-    createdAt: text("created_at").notNull(),
-    updatedAt: text("updated_at").notNull(),
+    colour: text("colour").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })
